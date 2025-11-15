@@ -1,0 +1,192 @@
+/* ---------------- GLOBAL RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------------- BODY BACKGROUND ---------------- */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #4a90e2, #162447 60%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* ---------------- FLOATING SHAPES ---------------- */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.4;
+  animation: float 12s infinite ease-in-out;
+}
+
+.shape1 {
+  width: 350px;
+  height: 350px;
+  background: #6a11cb;
+  top: -100px;
+  right: -50px;
+}
+
+.shape2 {
+  width: 300px;
+  height: 300px;
+  background: #2575fc;
+  bottom: -80px;
+  left: -60px;
+  animation-duration: 16s;
+}
+
+.shape3 {
+  width: 200px;
+  height: 200px;
+  background: #00c9ff;
+  top: 40%;
+  left: 70%;
+  animation-duration: 20s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(40px); }
+}
+
+/* ---------------- MAIN CONTAINER ---------------- */
+.todo-container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border-radius: 22px;
+  padding: 35px;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+  position: relative;
+  animation: pop 0.8s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------------- HEADER ---------------- */
+.header h1 {
+  font-size: 34px;
+  font-weight: 800;
+  color: #9cd2ff;
+  text-shadow: 0 0 15px rgba(156, 210, 255, 0.6);
+  margin-bottom: 25px;
+}
+
+/* ---------------- FORM ---------------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+input[type="text"],
+input[type="datetime-local"] {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.30);
+  outline: none;
+  box-shadow: 0 0 12px rgba(0, 195, 255, 0.8);
+}
+
+form button {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  padding: 14px;
+  font-size: 17px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 15px rgba(0, 150, 255, 0.5);
+}
+
+/* ---------------- TASK LIST ---------------- */
+ul {
+  list-style: none;
+  width: 100%;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 15px;
+  margin-bottom: 14px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.35s ease;
+  border-left: 4px solid #00c9ff;
+  animation: fadeSlideUp 0.6s ease forwards;
+}
+
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+li:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Completed */
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ---------------- TASK ACTION BUTTONS ---------------- */
+.task-actions button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: 0.2s ease;
+}
+
+.task-actions button:hover {
+  transform: scale(1.15);
+}
+
+/* Button Colors */
+.complete-btn { background: #00e676; color: white; }
+.edit-btn { background: #ffca28; }
+.delete-btn { background: #ff5252; color: white; }
+
+/* ---------------- RESPONSIVE ---------------- */
+@media screen and (max-width: 480px) {
+  .todo-container {
+    padding: 25px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}
